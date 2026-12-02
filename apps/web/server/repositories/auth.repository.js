@@ -7,7 +7,9 @@ export function createAuthRepository(cfg) {
       try {
         const { data, error } = await userClient(cfg, token).rpc('is_admin');
         return !error && data === true;
-      } catch {
+      } catch (e) {
+        // Không kiểm tra được thì coi như không phải admin, nhưng ghi lý do vào log để tìm lỗi (ví dụ Node quá cũ, thiếu cấu hình).
+        console.error('[auth] Không kiểm tra được quyền admin:', e?.message);
         return false;
       }
     },

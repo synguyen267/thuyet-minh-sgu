@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22 # cùng phiên bản với Vercel; @supabase/supabase-js bản mới cần Node 22 trở lên
           cache: npm
       - run: npm ci
       - name: Kiểm thử service và các lớp của dịch vụ ${{ matrix.service }}
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22 # cùng phiên bản với Vercel; @supabase/supabase-js bản mới cần Node 22 trở lên
           cache: npm
       - run: npm ci
       - working-directory: apps/web

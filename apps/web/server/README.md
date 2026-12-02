@@ -41,4 +41,6 @@ Gửi kèm tiêu đề `Authorization: Bearer <token đăng nhập Supabase>`. B
 
 ## Kiểm thử
 
+Yêu cầu **Node 22 trở lên** (cùng phiên bản với Vercel; thư viện Supabase bản mới không chạy trên Node 20).
+
 Trong `apps/web`: `npm run test:server` (dùng bộ kiểm thử có sẵn của Node, không cần cài thêm). Trên GitHub, `.github/workflows/backend-ci.yml` chạy kiểm thử riêng cho từng dịch vụ và một job kiểm thử ghép các tầng.

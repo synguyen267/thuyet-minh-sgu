@@ -80,9 +80,11 @@ test('thiếu cấu hình Supabase thì báo lỗi rõ ràng thay vì sập', as
   const app = createRealApp({});
   const server = http.createServer(app);
   const base = await listen(server);
+  const origErr = console.error;
+  console.error = () => {}; // lỗi được ghi log là chủ ý, không in ra màn hình kiểm thử
   try {
     // không có cấu hình thì isAdmin trả false → 403 (không lộ chi tiết)
     const r = await fetch(`${base}/api/stats`, { headers: { Authorization: 'Bearer t' } });
     assert.equal(r.status, 403);
-  } finally { server.close(); }
+  } finally { console.error = origErr; server.close(); }
 });
